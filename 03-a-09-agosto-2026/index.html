@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bússola Digital — 03 a 09 de agosto de 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@500;600;700;800&family=Source+Sans+3:wght@400;500;600&family=Chivo+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fafafa;
+    --card: #ffffff;
+    --blue: #264653;
+    --orange: #e76f51;
+    --green: #2a9d8f;
+    --border: #ececec;
+    --text-dim: #6b7280;
+    --font-title: 'Urbanist', system-ui, sans-serif;
+    --font-body: 'Source Sans 3', system-ui, sans-serif;
+    --font-mono: 'Chivo Mono', 'Courier New', monospace;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    font-family: var(--font-body);
+    color: var(--blue);
+    padding: 40px 20px 60px;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+
+  header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: var(--blue);
+    border-radius: 20px;
+    padding: 28px 32px;
+    margin-bottom: 32px;
+    flex-wrap: wrap;
+  }
+  header .logo { flex-shrink: 0; }
+  header .titles { flex: 1; min-width: 220px; }
+  header .titles .mono-tag {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    color: var(--blue);
+    background: #ffffff;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  header h1 {
+    font-family: var(--font-title);
+    font-size: 1.8rem;
+    font-weight: 800;
+    margin: 0 0 4px;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+  }
+  header p {
+    margin: 0;
+    color: rgba(255,255,255,0.8);
+    font-size: 0.95rem;
+  }
+  .week-pill {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    background: var(--green);
+    color: #ffffff;
+    padding: 8px 16px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .home-link {
+    display: inline-block;
+    margin-bottom: 20px;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text-dim);
+    text-decoration: none;
+  }
+  .home-link:hover { color: var(--orange); }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  @media (min-width: 680px) { .grid { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1000px) { .grid { grid-template-columns: 1fr 1fr 1fr; } }
+
+  .news-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .news-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(38, 70, 83, 0.1);
+  }
+
+  .news-card .thumb {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    display: block;
+  }
+
+  .news-card .thumb-fallback {
+    width: 100%;
+    height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--blue), var(--green));
+  }
+  .news-card .thumb-fallback svg { width: 34px; height: 34px; opacity: 0.9; }
+
+  .news-card .body {
+    padding: 18px 20px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+  }
+
+  .news-card .tag {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.06em;
+    color: var(--orange);
+    text-transform: uppercase;
+  }
+
+  .news-card h3 {
+    font-family: var(--font-title);
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin: 0;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+  }
+
+  .news-card p {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: var(--text-dim);
+    flex: 1;
+  }
+
+  .news-card a.source {
+    margin-top: 4px;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--green);
+    text-decoration: none;
+  }
+  .news-card a.source:hover { color: var(--orange); }
+
+  footer.author {
+    margin-top: 48px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 26px 30px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  footer.author .who h4 {
+    font-family: var(--font-title);
+    margin: 0 0 4px;
+    font-size: 1rem;
+    font-weight: 700;
+  }
+  footer.author .who p {
+    margin: 0;
+    font-size: 0.82rem;
+    color: var(--text-dim);
+  }
+  footer.author .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+  }
+  footer.author .links a {
+    color: var(--blue);
+    text-decoration: none;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    border-radius: 999px;
+  }
+  footer.author .links a:hover { border-color: var(--orange); color: var(--orange); }
+
+  .credit {
+    text-align: center;
+    margin-top: 20px;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--text-dim);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <a class="home-link" href="../index.html">&larr; todas as edições</a>
+
+  <header>
+    <div class="logo">
+      <svg viewBox="0 0 64 64" width="56" height="56">
+        <circle cx="32" cy="32" r="28" fill="none" stroke="#ffffff" stroke-width="2.5" opacity="0.9"/>
+        <circle cx="32" cy="32" r="28" fill="none" stroke="#2a9d8f" stroke-width="1" stroke-dasharray="1 5" opacity="0.8"/>
+        <polygon points="32,10 38,32 32,54 26,32" fill="#e76f51"/>
+        <polygon points="10,32 32,26 54,32 32,38" fill="#ffffff" opacity="0.92"/>
+        <circle cx="32" cy="32" r="5" fill="#2a9d8f" stroke="#264653" stroke-width="1.5"/>
+      </svg>
+    </div>
+    <div class="titles">
+      <span class="mono-tag">BÚSSOLA DIGITAL</span>
+      <h1>O que há de novo em IA</h1>
+      <p>Boletim semanal de Inteligência Artificial</p>
+    </div>
+    <div class="week-pill">03 a 09 de agosto de 2026</div>
+  </header>
+
+  <div class="grid">
+
+    <div class="news-card">
+      <div class="thumb-fallback">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.6"><path d="M12 2l2.5 7.5H22l-6 4.5 2.5 8-6.5-5-6.5 5 2.5-8-6-4.5h7.5z"/></svg>
+      </div>
+      <div class="body">
+        <span class="tag">Pesquisa</span>
+        <h3>IA resolve problema matemático inédito</h3>
+        <p>Uma nova geração de modelos passou a produzir pesquisa original em matemática, refutando a chamada conjectura da distância unitária. O matemático premiado Timothy Gowers avaliou que a demonstração merece publicação em revista de ponta.</p>
+        <a class="source" href="https://www.buildfastwithai.com/blogs/ai-news-today-august-2-2026" target="_blank" rel="noopener">Ler no site original ↗ — Build Fast With AI</a>
+      </div>
+    </div>
+
+    <div class="news-card">
+      <img class="thumb" src="https://assets.seobotai.com/cdn-cgi/image/quality=75,w=1536,h=1024/aiapps.com/6a6dab452f6aeb480bfec287-1785574133421.jpg" alt="Ilustração sobre notícias de IA de agosto de 2026">
+      <div class="body">
+        <span class="tag">Mercado</span>
+        <h3>OpenAI corta em 80% o preço do GPT-5.6 Luna</h3>
+        <p>A OpenAI reduziu drasticamente o custo por token de entrada do modelo GPT-5.6 Luna, tornando o uso em grande escala via API bem mais barato para desenvolvedores.</p>
+        <a class="source" href="https://www.aiapps.com/blog/ai-news-august-breakthroughs-launches-trends-cant-miss/" target="_blank" rel="noopener">Ler no site original ↗ — AI Apps Blog</a>
+      </div>
+    </div>
+
+    <div class="news-card">
+      <div class="thumb-fallback">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.6"><path d="M12 2l2.5 7.5H22l-6 4.5 2.5 8-6.5-5-6.5 5 2.5-8-6-4.5h7.5z"/></svg>
+      </div>
+      <div class="body">
+        <span class="tag">Modelos</span>
+        <h3>DeepSeek V4 Flash deixa a fase de testes</h3>
+        <p>O modelo chinês DeepSeek V4 Flash saiu oficialmente da versão preview, com preços competitivos e bom desempenho em benchmarks voltados a tarefas de terminal e programação.</p>
+        <a class="source" href="https://aitoolsrecap.com/Blog/AINewsaugust2026.aspx" target="_blank" rel="noopener">Ler no site original ↗ — AI Tools Recap</a>
+      </div>
+    </div>
+
+    <div class="news-card">
+      <div class="thumb-fallback">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.6"><path d="M12 2l2.5 7.5H22l-6 4.5 2.5 8-6.5-5-6.5 5 2.5-8-6-4.5h7.5z"/></svg>
+      </div>
+      <div class="body">
+        <span class="tag">Hardware</span>
+        <h3>Novo padrão de memória pensado para IA</h3>
+        <p>SK hynix e SanDisk publicaram a primeira especificação técnica de um novo tipo de memória flash de alta banda, criado para ficar entre a memória de alta performance e os SSDs tradicionais em servidores de IA.</p>
+        <a class="source" href="https://radicaldatascience.wordpress.com/2026/08/04/ai-news-briefs-bulletin-board-for-august-2026/" target="_blank" rel="noopener">Ler no site original ↗ — Radical Data Science</a>
+      </div>
+    </div>
+
+    <div class="news-card">
+      <div class="thumb-fallback">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.6"><path d="M12 2l2.5 7.5H22l-6 4.5 2.5 8-6.5-5-6.5 5 2.5-8-6-4.5h7.5z"/></svg>
+      </div>
+      <div class="body">
+        <span class="tag">Segurança</span>
+        <h3>Mistral lança classificador de segurança compacto</h3>
+        <p>A Mistral apresentou o Shieldstral, um modelo multimodal leve para moderação de conteúdo, capaz de rodar em uma única GPU de 16GB — pensado para filtrar respostas de outros modelos de IA.</p>
+        <a class="source" href="https://radicaldatascience.wordpress.com/2026/08/04/ai-news-briefs-bulletin-board-for-august-2026/" target="_blank" rel="noopener">Ler no site original ↗ — Radical Data Science</a>
+      </div>
+    </div>
+
+    <div class="news-card">
+      <div class="thumb-fallback">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.6"><path d="M12 2l2.5 7.5H22l-6 4.5 2.5 8-6.5-5-6.5 5 2.5-8-6-4.5h7.5z"/></svg>
+      </div>
+      <div class="body">
+        <span class="tag">Mercado</span>
+        <h3>Microsoft cria metas de orçamento de tokens por equipe</h3>
+        <p>Diante do custo crescente de ferramentas como o Copilot, a Microsoft passou a definir limites internos de gasto com IA por divisão, já que algumas equipes chegam a gastar milhares de dólares por mês em tokens.</p>
+        <a class="source" href="https://radicaldatascience.wordpress.com/2026/08/04/ai-news-briefs-bulletin-board-for-august-2026/" target="_blank" rel="noopener">Ler no site original ↗ — Radical Data Science</a>
+      </div>
+    </div>
+
+    <div class="news-card">
+      <div class="thumb-fallback">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.6"><path d="M12 2l2.5 7.5H22l-6 4.5 2.5 8-6.5-5-6.5 5 2.5-8-6-4.5h7.5z"/></svg>
+      </div>
+      <div class="body">
+        <span class="tag">Adoção</span>
+        <h3>Uso de IA generativa já passa de 17% da população mundial</h3>
+        <p>Levantamento aponta que, no início de 2026, o uso de IA generativa alcançou quase 18% da população mundial em idade ativa, com 26 países já ultrapassando 30% de adoção.</p>
+        <a class="source" href="https://prepara.com.br/blog/ia/inteligencia-artificial-tendencias/" target="_blank" rel="noopener">Ler no site original ↗ — Prepara.com.br</a>
+      </div>
+    </div>
+
+    <div class="news-card">
+      <div class="thumb-fallback">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.6"><path d="M12 2l2.5 7.5H22l-6 4.5 2.5 8-6.5-5-6.5 5 2.5-8-6-4.5h7.5z"/></svg>
+      </div>
+      <div class="body">
+        <span class="tag">Mercado</span>
+        <h3>Mercado global de IA deve superar US$ 900 bilhões em 2026</h3>
+        <p>Estimativas do setor indicam que a receita global ligada à inteligência artificial deve ultrapassar a marca de US$ 900 bilhões ainda neste ano.</p>
+        <a class="source" href="https://prepara.com.br/blog/ia/inteligencia-artificial-tendencias/" target="_blank" rel="noopener">Ler no site original ↗ — Prepara.com.br</a>
+      </div>
+    </div>
+
+  </div>
+
+  <footer class="author">
+    <div class="who">
+      <h4>Prof. Alexandre Ernesto Tavares</h4>
+      <p>História e Educação Digital</p>
+    </div>
+    <div class="links">
+      <a href="mailto:alextavares372@gmail.com">E-mail</a>
+      <a href="https://lattes.cnpq.br/0138819685743292" target="_blank" rel="noopener">Currículo Lattes</a>
+      <a href="https://orcid.org/0009-0006-7124-7029" target="_blank" rel="noopener">ORCID</a>
+      <a href="https://doi.org/10.5281/zenodo.21478735" target="_blank" rel="noopener">DOI Zenodo</a>
+    </div>
+  </footer>
+</div>
+</body>
+</html>

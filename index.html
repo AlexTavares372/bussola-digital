@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bússola Digital — Edições</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@500;600;700;800&family=Source+Sans+3:wght@400;500;600&family=Chivo+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fafafa;
+    --card: #ffffff;
+    --blue: #264653;
+    --orange: #e76f51;
+    --green: #2a9d8f;
+    --border: #ececec;
+    --text-dim: #6b7280;
+    --font-title: 'Urbanist', system-ui, sans-serif;
+    --font-body: 'Source Sans 3', system-ui, sans-serif;
+    --font-mono: 'Chivo Mono', 'Courier New', monospace;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    font-family: var(--font-body);
+    color: var(--blue);
+    padding: 40px 20px 60px;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; }
+
+  header {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    background: var(--blue);
+    border-radius: 20px;
+    padding: 36px 36px;
+    margin-bottom: 36px;
+    flex-wrap: wrap;
+  }
+  header .logo { flex-shrink: 0; }
+  header .titles { flex: 1; min-width: 220px; }
+  header .titles .mono-tag {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    color: var(--blue);
+    background: #ffffff;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  header h1 {
+    font-family: var(--font-title);
+    font-size: 2rem;
+    font-weight: 800;
+    margin: 0 0 6px;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+  }
+  header p {
+    margin: 0;
+    color: rgba(255,255,255,0.82);
+    font-size: 0.98rem;
+  }
+
+  h2.section {
+    font-family: var(--font-title);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin: 0 0 14px 4px;
+  }
+
+  .editions {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .edition-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px 24px;
+    text-decoration: none;
+    color: var(--blue);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+  .edition-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(38, 70, 83, 0.1);
+    border-color: var(--green);
+  }
+  .edition-card .info .week {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    color: var(--orange);
+    display: block;
+    margin-bottom: 4px;
+  }
+  .edition-card .info h3 {
+    font-family: var(--font-title);
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin: 0;
+  }
+  .edition-card .arrow {
+    font-family: var(--font-mono);
+    color: var(--green);
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+  .edition-card.latest {
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px rgba(42, 157, 143, 0.12);
+  }
+  .edition-card .badge-latest {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.06em;
+    background: #e6f4f2;
+    color: var(--green);
+    padding: 3px 9px;
+    border-radius: 999px;
+    margin-left: 10px;
+  }
+
+  footer.author {
+    margin-top: 44px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 26px 30px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  footer.author .who h4 {
+    font-family: var(--font-title);
+    margin: 0 0 4px;
+    font-size: 1rem;
+    font-weight: 700;
+  }
+  footer.author .who p {
+    margin: 0;
+    font-size: 0.82rem;
+    color: var(--text-dim);
+  }
+  footer.author .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+  }
+  footer.author .links a {
+    color: var(--blue);
+    text-decoration: none;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    border-radius: 999px;
+  }
+  footer.author .links a:hover { border-color: var(--orange); color: var(--orange); }
+
+  .credit {
+    text-align: center;
+    margin-top: 20px;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--text-dim);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="logo">
+      <svg viewBox="0 0 64 64" width="64" height="64">
+        <circle cx="32" cy="32" r="28" fill="none" stroke="#ffffff" stroke-width="2.5" opacity="0.9"/>
+        <circle cx="32" cy="32" r="28" fill="none" stroke="#2a9d8f" stroke-width="1" stroke-dasharray="1 5" opacity="0.8"/>
+        <polygon points="32,10 38,32 32,54 26,32" fill="#e76f51"/>
+        <polygon points="10,32 32,26 54,32 32,38" fill="#ffffff" opacity="0.92"/>
+        <circle cx="32" cy="32" r="5" fill="#2a9d8f" stroke="#264653" stroke-width="1.5"/>
+      </svg>
+    </div>
+    <div class="titles">
+      <span class="mono-tag">BÚSSOLA DIGITAL</span>
+      <h1>Bússola Digital</h1>
+      <p>Boletim semanal com o que há de novo em Inteligência Artificial</p>
+    </div>
+  </header>
+
+  <h2 class="section">Edições</h2>
+  <div class="editions">
+
+    <a class="edition-card latest" href="03-a-09-agosto-2026/index.html">
+      <div class="info">
+        <span class="week">03 A 09 DE AGOSTO DE 2026</span>
+        <h3>O que há de novo em IA<span class="badge-latest">MAIS RECENTE</span></h3>
+      </div>
+      <span class="arrow">→</span>
+    </a>
+
+  </div>
+
+  <footer class="author">
+    <div class="who">
+      <h4>Prof. Alexandre Ernesto Tavares</h4>
+      <p>História e Educação Digital</p>
+    </div>
+    <div class="links">
+      <a href="mailto:alextavares372@gmail.com">E-mail</a>
+      <a href="https://lattes.cnpq.br/0138819685743292" target="_blank" rel="noopener">Currículo Lattes</a>
+      <a href="https://orcid.org/0009-0006-7124-7029" target="_blank" rel="noopener">ORCID</a>
+      <a href="https://doi.org/10.5281/zenodo.21478735" target="_blank" rel="noopener">DOI Zenodo</a>
+    </div>
+  </footer>
+
+  <p class="credit">Bússola Digital — gerado com Claude Code</p>
+</div>
+</body>
+</html>
